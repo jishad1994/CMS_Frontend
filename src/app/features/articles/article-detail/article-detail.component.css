@@ -1,0 +1,25 @@
+/* Add this link at the very top so Tailwind v4 knows where your utilities are defined */
+@reference "../../../../styles.css"; 
+
+.article-content h1, .article-content h2, .article-content h3 {
+  @apply font-bold text-slate-900 mt-6 mb-3 tracking-tight;
+}
+.article-content h1 { @apply text-2xl; }
+.article-content h2 { @apply text-xl; }
+.article-content h3 { @apply text-lg; }
+
+.article-content p {
+  @apply text-slate-600 leading-relaxed mb-4 text-base;
+}
+
+.article-content ul {
+  @apply list-disc list-inside space-y-1 mb-4 text-slate-600;
+}
+
+.article-content ol {
+  @apply list-decimal list-inside space-y-1 mb-4 text-slate-600;
+}
+
+.article-content a {
+  @apply text-blue-600 font-medium underline underline-offset-4 hover:text-blue-700;
+}
