@@ -1,7 +1,11 @@
 import { PaginationMeta } from './api-response.model';
 
 export type ArticleStatus = 'draft' | 'published';
-
+export interface ArticleAuthor {
+    id: string;
+    name: string;
+    email: string;
+}
 export interface Article {
   id: string;
   title: string;
@@ -10,6 +14,7 @@ export interface Article {
   content: string;
   status: ArticleStatus;
   authorId: string;
+  author: ArticleAuthor; 
   createdAt: string;
   updatedAt: string;
 }
