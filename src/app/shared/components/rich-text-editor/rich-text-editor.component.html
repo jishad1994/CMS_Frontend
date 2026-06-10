@@ -5,15 +5,15 @@
         <button type="button" class="btn-secondary !px-3 !py-2" (click)="runCommand('underline')">Underline</button>
         <button type="button" class="btn-secondary !px-3 !py-2" (click)="formatBlock('h2')">H2</button>
         <button type="button" class="btn-secondary !px-3 !py-2" (click)="formatBlock('h3')">H3</button>
-        <button type="button" class="btn-secondary !px-3 !py-2" (click)="runCommand('insertUnorderedList')">
-            UL
-        </button>
-        <button type="button" class="btn-secondary !px-3 !py-2" (click)="runCommand('insertOrderedList')">
-            OL
-        </button>
+        <button type="button" class="btn-secondary !px-3 !py-2" (click)="runCommand('insertUnorderedList')">UL</button>
+        <button type="button" class="btn-secondary !px-3 !py-2" (click)="runCommand('insertOrderedList')">OL</button>
         <button type="button" class="btn-secondary !px-3 !py-2" (click)="createLink()">Link</button>
     </div>
 
-    <div #editor class="article-content min-h-72 px-4 py-4 outline-none" contenteditable="true" (input)="emitContent()"
-        (blur)="touched.emit()"></div>
+    <div #editor 
+         class="article-content min-h-72 px-4 py-4 outline-none" 
+         contenteditable="true" 
+         (input)="emitContent()"
+         (blur)="touched.emit()">
+    </div>
 </div>

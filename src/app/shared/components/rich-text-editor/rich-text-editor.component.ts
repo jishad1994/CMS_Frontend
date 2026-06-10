@@ -12,14 +12,26 @@ export class RichTextEditorComponent implements OnChanges {
     @Output() valueChange = new EventEmitter<string>();
     @Output() touched = new EventEmitter<void>();
 
-    @ViewChild("editor") editor?: ElementRef<HTMLDivElement>;
+  
+    private _editor?: ElementRef<HTMLDivElement>;
+    
+    @ViewChild("editor") set editor(element: ElementRef<HTMLDivElement> | undefined) {
+        this._editor = element;
+        if (element && element.nativeElement.innerHTML !== this.value) {
+            element.nativeElement.innerHTML = this.value || "";
+        }
+    }
+
+    get editorRef(): ElementRef<HTMLDivElement> | undefined {
+        return this._editor;
+    }
 
     ngOnChanges(changes: SimpleChanges): void {
-        if ("value" in changes && this.editor) {
-            const currentValue = this.editor.nativeElement.innerHTML;
-
+    
+        if ("value" in changes && this._editor) {
+            const currentValue = this._editor.nativeElement.innerHTML;
             if (currentValue !== this.value) {
-                this.editor.nativeElement.innerHTML = this.value;
+                this._editor.nativeElement.innerHTML = this.value || "";
             }
         }
     }
@@ -36,17 +48,15 @@ export class RichTextEditorComponent implements OnChanges {
 
     createLink(): void {
         const url = window.prompt("Enter URL");
-
         if (!url || !url.trim()) {
             return;
         }
-
         document.execCommand("createLink", false, url.trim());
         this.emitContent();
     }
 
     emitContent(): void {
-        const html = this.editor?.nativeElement.innerHTML ?? "";
+        const html = this._editor?.nativeElement.innerHTML ?? "";
         this.valueChange.emit(html);
     }
 }
